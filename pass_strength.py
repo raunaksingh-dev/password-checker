@@ -2,10 +2,10 @@ def check_password(password):
     points = 0
     feedback = []
 
-    if len(password)>=12:
-        points+=1
+    if len(password) >= 12:
+        points += 1
     else:
-        feedback.append("Length should be atleast 12 char")
+        feedback.append("Use at least 12 characters")
 
     if any(c.isupper() for c in password):
         points += 1
@@ -13,34 +13,49 @@ def check_password(password):
         feedback.append("Add an uppercase letter")
 
     if any(c.islower() for c in password):
-        points+=1
+        points += 1
     else:
-        feedback.append("Please add a lower case")
-        
+        feedback.append("Add a lowercase letter")
+
     if any(c.isdigit() for c in password):
-        points+=1
+        points += 1
     else:
-        feedback.append("Please add atleast 1 digit")
-        
+        feedback.append("Add a number")
+
     if any(not c.isalnum() for c in password):
-        points+=1
+        points += 1
     else:
-        feedback.append("Please add a special char")
+        feedback.append("Add a special character")
 
     return points, feedback
 
 
+def load_common_passwords():
+    password_set = set()
+    with open("10k-most-common.txt") as f:
+        for passw in f:
+            clean = passw.strip()
+            password_set.add(clean)
+
+    return password_set
+
+
+common = load_common_passwords()
 password = input("Enter password: ")
-points, feedback = check_password(password)
-
-if points<=2:
+if password in common:
     print("weak")
-elif points<=4:
-    print("medium")
+    print("This is one of the 10,000 most common passwords. Choose something else.")
 else:
-    print("strong")
+    points, feedback = check_password(password)
 
-if len(feedback) != 0:
-    print("suggestions: ") 
-for suggest in feedback:
-    print(suggest)
+    if points <= 2:
+        print("weak")
+    elif points <= 4:
+        print("medium")
+    else:
+        print("strong")
+
+    if len(feedback) != 0:
+        print("suggestions: ")
+        for suggest in feedback:
+            print(suggest)
