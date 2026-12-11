@@ -1,3 +1,5 @@
+import hashlib 
+
 def check_password(password):
     points = 0
     feedback = []
@@ -39,7 +41,9 @@ def load_common_passwords():
 
     return password_set
 
-
+def sha1_hash(password):
+    hashed = hashlib.sha1(password.encode()).hexdigest()
+    return hashed.upper()  
 common = load_common_passwords()
 password = input("Enter password: ")
 if password in common:
