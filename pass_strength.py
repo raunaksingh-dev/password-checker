@@ -62,6 +62,7 @@ def check_breach(password):
         if line_suffix == suffix:
             return int(count)
     return 0
+
   
 common = load_common_passwords()
 password = input("Enter password: ")
