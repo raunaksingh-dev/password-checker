@@ -1,5 +1,6 @@
 import hashlib 
 import requests
+from getpass import getpass
 
 
 def check_password(password):
@@ -61,11 +62,11 @@ def check_breach(password):
         line_suffix, count = line.split(":")
         if line_suffix == suffix:
             return int(count)
-    return 0
+    return 0          
 
   
 common = load_common_passwords()
-password = input("Enter password: ")
+password = getpass("Enter password: ")
 
 breach_count = check_breach(password)
 
